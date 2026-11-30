@@ -258,26 +258,86 @@ Since $\Lambda$ is diagonal, computing $\Lambda^k$ only requires raising each ei
 
 ## 6. Symmetric and Positive Semidefinite Matrices
 
-For a **real symmetric matrix**, $A=A^\top$, the **spectral theorem** guarantees real eigenvalues and an orthonormal eigenvector basis:
+### 6.1. Symmetric matrices and the spectral theorem
+
+A real matrix is **symmetric** when $A=A^\top$, meaning that $a_{ij}=a_{ji}$. For example:
 
 ```math
-\boxed{A=Q\Lambda Q^\top},
-\qquad
-Q^\top Q=I
+A=\begin{bmatrix}3&1\\1&3\end{bmatrix}
 ```
 
-The orthogonal eigenvectors make the change of basis particularly convenient.
+The **spectral theorem** guarantees that every real symmetric matrix has real eigenvalues and an orthonormal eigenvector basis. Orthonormal means that the eigenvectors have unit length and are mutually perpendicular.
 
-A real symmetric matrix is **positive semidefinite** (PSD) if:
+Let $Q=[q_1\ \cdots\ q_n]$ contain these eigenvectors. The entries of $Q^\top Q$ are their pairwise dot products: diagonal entries equal $1$, and off-diagonal entries equal $0$. Therefore:
 
 ```math
-x^\top Ax\geq0
-\qquad\text{for all }x
+Q^\top Q=I,\qquad Q^{-1}=Q^\top
 ```
 
-This is equivalent to all its eigenvalues being nonnegative. It is **positive definite** when $x^\top Ax>0$ for every nonzero $x$, equivalently when all eigenvalues are strictly positive.
+The general eigendecomposition thus simplifies to:
 
-**Brief ML connection:** A centered dataset's covariance matrix, $\Sigma=\frac{1}{N-1}X^\top X$, is symmetric PSD. PCA uses its eigenvectors as orthogonal directions and its eigenvalues as the variances along those directions.
+```math
+\boxed{A=Q\Lambda Q^\top}
+```
+
+Instead of computing a matrix inverse, we simply transpose $Q$. The eigenbasis coordinates $c=Q^\top x$ are the dot products $c_i=q_i^\top x$, i.e. the orthogonal projections of $x$ onto the eigenvectors.
+
+### 6.2. The quadratic form and positive semidefiniteness
+
+The expression $x^\top Ax$ is called a **quadratic form**. It is a scalar: the dot product between the original vector $x$ and its transformed version $Ax$.
+
+A real symmetric matrix is **positive semidefinite (PSD)** if:
+
+```math
+x^\top Ax\geq0\qquad\text{for all }x
+```
+
+It is **positive definite (PD)** if the quadratic form is strictly positive for every nonzero vector.
+
+Why does this depend on the eigenvalues? Substitute the spectral decomposition and write $c=Q^\top x$:
+
+```math
+\begin{aligned}
+x^\top Ax &= x^\top Q\Lambda Q^\top x\\
+&=c^\top\Lambda c\\
+&=\sum_{i=1}^{n}\lambda_i c_i^2
+\end{aligned}
+```
+
+Each squared coefficient is nonnegative. If all eigenvalues are nonnegative, the sum is never negative. Conversely, if an eigenvalue is negative, choosing its unit eigenvector as $x$ gives $x^\top Ax=\lambda_i$, which is negative.
+
+Thus, PSD is equivalent to all eigenvalues being nonnegative, while PD is equivalent to all eigenvalues being strictly positive.
+
+### 6.3. Concrete examples
+
+| Matrix | Eigenvalues | Quadratic form | Property |
+|---|---|---|---|
+| $\mathrm{diag}(3,2)$ | $3,2$ | $3x_1^2+2x_2^2$ | Positive definite |
+| $\mathrm{diag}(3,0)$ | $3,0$ | $3x_1^2$ | PSD, not PD |
+| $\mathrm{diag}(3,-2)$ | $3,-2$ | $3x_1^2-2x_2^2$ | Indefinite |
+
+In the second example, the nonzero vector $(0,1)^\top$ is mapped to zero. A PSD matrix may therefore be singular, whereas a PD matrix is always invertible. Every PD matrix is PSD, but not every PSD matrix is PD.
+
+### 6.4. ML connection: covariance matrices and PCA
+
+For a centered dataset $X$ with $N$ observations ($N$ greater than $1$), its covariance matrix is:
+
+```math
+\Sigma=\frac{1}{N-1}X^\top X
+```
+
+It is symmetric because $(X^\top X)^\top=X^\top X$. It is also PSD because:
+
+```math
+\begin{aligned}
+x^\top\Sigma x
+&=\frac{1}{N-1}(Xx)^\top(Xx)\\
+&=\frac{1}{N-1}\|Xx\|^2\\
+&\geq0
+\end{aligned}
+```
+
+Consequently, PCA can use an orthonormal eigenvector basis of the covariance matrix. Each eigenvector represents a principal direction, and its eigenvalue measures the variance along that direction. These eigenvalues cannot be negative because variance is nonnegative.
 
 ---
 
