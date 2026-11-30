@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">Geometric meaning of the determinant in two dimensions</title>
+<desc id="desc">Three transformations of the unit square: determinant 2 doubles area while preserving orientation, determinant negative 2 doubles area while reversing orientation, and determinant zero collapses the square onto a line.</desc>
+<rect width="1200" height="420" fill="#ffffff"/>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#1f2937}
+.h{font-size:21px;font-weight:700}
+.sub{font-size:17px}
+.small{font-size:14px;fill:#475569}
+.axis{stroke:#94a3b8;stroke-width:1.5}
+.grid{stroke:#e2e8f0;stroke-width:1}
+.edge{stroke:#334155;stroke-width:2}
+.original{fill:#cbd5e1;fill-opacity:.40;stroke:#64748b;stroke-width:2;stroke-dasharray:6 4}
+.positive{fill:#38bdf8;fill-opacity:.42;stroke:#0284c7;stroke-width:3}
+.negative{fill:#fda4af;fill-opacity:.44;stroke:#e11d48;stroke-width:3}
+.zero{stroke:#d97706;stroke-width:5;stroke-linecap:round}
+</style>
+<g transform="translate(0 0)">
+<text x="200" y="35" text-anchor="middle" class="h">Positive determinant</text>
+<text x="200" y="60" text-anchor="middle" class="sub">A = diag(2, 1), det(A) = +2</text>
+<g transform="translate(140 260) scale(1 -1)">
+<path class="grid" d="M-100 -120V155 M-50 -120V155 M50 -120V155 M100 -120V155 M150 -120V155 M-115 -100H165 M-115 -50H165 M-115 50H165 M-115 100H165"/>
+<path class="axis" d="M-115 0H165 M0 -120V155"/>
+<path class="original" d="M0 0 L50 0 L50 50 L0 50 Z"/>
+<path class="positive" d="M0 0 L100 0 L100 50 L0 50 Z"/>
+<path d="M0 0L100 0L100 50L0 50Z" fill="none" stroke="#0284c7" stroke-width="2"/>
+<path d="M20 0L20 12" stroke="#0284c7" stroke-width="3"/>
+</g>
+<text x="200" y="318" text-anchor="middle" class="sub">Area: 1 → 2</text>
+<text x="200" y="343" text-anchor="middle" class="small">Orientation preserved</text>
+<text x="200" y="368" text-anchor="middle" class="small">Blue: transformed unit square</text>
+</g>
+<path d="M400 24V393" stroke="#e2e8f0" stroke-width="2"/>
+<g transform="translate(400 0)">
+<text x="200" y="35" text-anchor="middle" class="h">Negative determinant</text>
+<text x="200" y="60" text-anchor="middle" class="sub">A = diag(−2, 1), det(A) = −2</text>
+<g transform="translate(210 260) scale(1 -1)">
+<path class="grid" d="M-150 -120V155 M-100 -120V155 M-50 -120V155 M50 -120V155 M100 -120V155 M-165 -100H115 M-165 -50H115 M-165 50H115 M-165 100H115"/>
+<path class="axis" d="M-165 0H115 M0 -120V155"/>
+<path class="original" d="M0 0L50 0L50 50L0 50Z"/>
+<path class="negative" d="M0 0L-100 0L-100 50L0 50Z"/>
+</g>
+<text x="200" y="318" text-anchor="middle" class="sub">Area: 1 → 2</text>
+<text x="200" y="343" text-anchor="middle" class="small">Orientation reversed (reflection)</text>
+<text x="200" y="368" text-anchor="middle" class="small">Pink: transformed unit square</text>
+</g>
+<path d="M800 24V393" stroke="#e2e8f0" stroke-width="2"/>
+<g transform="translate(800 0)">
+<text x="200" y="35" text-anchor="middle" class="h">Zero determinant</text>
+<text x="200" y="60" text-anchor="middle" class="sub">A = diag(1, 0), det(A) = 0</text>
+<g transform="translate(150 260) scale(1 -1)">
+<path class="grid" d="M-100 -120V155 M-50 -120V155 M50 -120V155 M100 -120V155 M150 -120V155 M-115 -100H165 M-115 -50H165 M-115 50H165 M-115 100H165"/>
+<path class="axis" d="M-115 0H165 M0 -120V155"/>
+<path class="original" d="M0 0L50 0L50 50L0 50Z"/>
+<path class="zero" d="M0 0L50 0"/>
+<circle cx="0" cy="0" r="4" fill="#d97706"/>
+<circle cx="50" cy="0" r="4" fill="#d97706"/>
+</g>
+<text x="200" y="318" text-anchor="middle" class="sub">Area: 1 → 0</text>
+<text x="200" y="343" text-anchor="middle" class="small">Square collapses onto a line</text>
+<text x="200" y="368" text-anchor="middle" class="small">Orange: transformed line segment</text>
+</g>
+<text x="600" y="408" text-anchor="middle" class="small">Dashed gray square: original unit square (area = 1). Colored shape: its image under A.</text>
+</svg>
