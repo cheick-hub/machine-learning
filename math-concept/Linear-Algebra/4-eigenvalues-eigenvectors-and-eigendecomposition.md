@@ -83,9 +83,9 @@ A **singular matrix** is a square matrix that has **no inverse**. The following 
 \begin{aligned}
 \det(A)=0
 &\iff A\text{ is singular}\\
-&\iff \mathrm{rank}(A)<n\\
+&\iff \mathrm{rank}(A)\lt n\\
 &\iff \mathrm{Null}(A)\neq\{0\}\\
-&\iff \mathrm{nullity}(A)>0
+&\iff \mathrm{nullity}(A)\gt 0
 \end{aligned}
 }
 ```
