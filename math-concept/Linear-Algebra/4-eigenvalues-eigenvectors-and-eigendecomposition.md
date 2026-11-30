@@ -224,7 +224,11 @@ V=[v_1\ \cdots\ v_n],
 \Lambda=\mathrm{diag}(\lambda_1,\ldots,\lambda_n)
 ```
 
-Then $AV=V\Lambda$, and because $V$ is invertible:
+Then $AV=V\Lambda$.
+
+Since the $n$ columns of $V$ are linearly independent eigenvectors, $V$ has full rank ($\mathrm{rank}(V)=n$) and is therefore invertible.
+
+Multiplying both sides on the right by $V^{-1}$ gives:
 
 ```math
 \boxed{A=V\Lambda V^{-1}}
