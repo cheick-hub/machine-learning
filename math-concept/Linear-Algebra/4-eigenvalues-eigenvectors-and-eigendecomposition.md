@@ -79,10 +79,15 @@ The **magnitude** determines area scaling, whereas the **sign** determines orien
 A **singular matrix** is a square matrix that has **no inverse**. The following conditions are equivalent for a square matrix $A$:
 
 ```math
+\boxed{
+\begin{aligned}
 \det(A)=0
-\iff A\text{ is singular}
-\iff \mathrm{rank}(A)<n
-\iff \mathrm{Null}(A)\neq\{0\}
+&\iff A\text{ is singular}\\
+&\iff \operatorname{rank}(A)<n\\
+&\iff \operatorname{Null}(A)\neq\{0\}\\
+&\iff \operatorname{nullity}(A)>0
+\end{aligned}
+}
 ```
 
 **Example:**
