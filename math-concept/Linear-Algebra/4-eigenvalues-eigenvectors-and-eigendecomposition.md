@@ -62,6 +62,20 @@ A=\begin{bmatrix}a&b\\c&d\end{bmatrix},
 - The sign describes whether orientation is preserved or reversed.
 - $\det(A)=0$ means some dimension is collapsed: the transformation cannot be reversed.
 
+### Geometric visualization of the determinant
+
+The dashed unit square has area $1$. After applying a matrix $A$, its edges become the column vectors of $A$, and its image is a parallelogram (possibly collapsed). The transformed area is $|\det(A)|$:
+
+<p align="center">
+  <img src="assets/determinant_geometric_meaning.svg" width="95%" alt="Three panels show determinant +2 doubling area without reversing orientation, determinant -2 doubling area with reflection, and determinant 0 collapsing the unit square onto a line">
+</p>
+
+- **$\det(A)=+2$:** area doubles and orientation is preserved.
+- **$\det(A)=-2$:** area doubles but orientation is reversed (here, by reflecting across the vertical axis).
+- **$\det(A)=0$:** the square collapses into a line segment; the transformation loses information and cannot be inverted.
+
+The **magnitude** determines area scaling, whereas the **sign** determines orientation—not whether the area is positive or negative.
+
 A **singular matrix** is a square matrix that has **no inverse**. The following conditions are equivalent for a square matrix $A$:
 
 ```math
