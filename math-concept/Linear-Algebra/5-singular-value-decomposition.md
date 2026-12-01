@@ -85,7 +85,7 @@ For each singular value $\sigma_i>0$, the corresponding right and left singular 
 \boxed{Av_i=\sigma_i u_i}
 ```
 
-Unlike an eigenvector equation $Av=\lambda v$, the input direction $v_i$ and output direction $u_i$ need not be the same.
+An eigenvector $v$ is mapped to a scalar multiple of itself ($Av=\lambda v$): it stays on the same line, although its orientation may reverse. In SVD, a right singular vector $v_i$ is mapped to $\sigma_i u_i$: its length is scaled by $\sigma_i$, and its direction may change from $v_i$ to a different unit vector $u_i$.
 
 Starting with SVD:
 
