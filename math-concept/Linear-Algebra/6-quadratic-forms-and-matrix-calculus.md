@@ -57,42 +57,31 @@ Therefore, quadratic forms can always be studied using a **symmetric matrix**.
 
 ## 2. Positive Definiteness and Geometry
 
-For a real symmetric matrix \(A\), the sign of the quadratic form \(q(x)=x^\top Ax\) determines its definiteness:
+For a real symmetric matrix $A$, the value of $x^\top Ax$ determines its definiteness:
 
 | Matrix type | Condition |
 |---|---|
-| **Positive definite (PD)** | \(x^\top Ax>0\) for every \(x\neq0\) |
-| **Positive semidefinite (PSD)** | \(x^\top Ax\geq0\) for all \(x\) |
-| **Negative definite** | \(x^\top Ax<0\) for every \(x\neq0\) |
-| **Negative semidefinite** | \(x^\top Ax\leq0\) for all \(x\) |
-| **Indefinite** | \(x^\top Ax\) takes both positive and negative values |
+| **Positive definite (PD)** | $x^\top Ax>0$ for every $x\neq0$ |
+| **Positive semidefinite (PSD)** | $x^\top Ax\geq0$ for all $x$ |
+| **Negative definite** | $x^\top Ax<0$ for every $x\neq0$ |
+| **Negative semidefinite** | $x^\top Ax\leq0$ for all $x$ |
+| **Indefinite** | $x^\top Ax$ takes both positive and negative values |
 
-### Three-dimensional examples
-
-Let \(x=(x_1,x_2,x_3)^\top\in\mathbb R^3\). Compare these three diagonal matrices and their quadratic forms:
+**Examples:**
 
 ```math
 \begin{aligned}
-A_1&=\begin{bmatrix}2&0&0\\0&3&0\\0&0&1\end{bmatrix},
-& q_1(x)&=2x_1^2+3x_2^2+x_3^2
-&&\text{(PD)}\\[6pt]
-A_2&=\begin{bmatrix}2&0&0\\0&3&0\\0&0&0\end{bmatrix},
-& q_2(x)&=2x_1^2+3x_2^2
-&&\text{(PSD, not PD)}\\[6pt]
-A_3&=\begin{bmatrix}2&0&0\\0&3&0\\0&0&-1\end{bmatrix},
-& q_3(x)&=2x_1^2+3x_2^2-x_3^2
-&&\text{(indefinite)}
+q_1(x)&=2x_1^2+3x_2^2 &&\text{(PD)}\\
+q_2(x)&=2x_1^2 &&\text{(PSD, not PD)}\\
+q_3(x)&=2x_1^2-3x_2^2 &&\text{(indefinite)}
 \end{aligned}
 ```
 
-**How to read the geometry:** With three input coordinates, the graph \(w=q(x_1,x_2,x_3)\) lives in **four dimensions**. Instead of drawing that graph, draw its **level sets** \(q(x)=c\): all points in ordinary 3D space that produce the same scalar \(c\).
+Geometrically, a PD quadratic form forms an upward bowl, while an indefinite form has a saddle shape. A PSD form can have **flat directions**.
 
-- **PD — ellipsoids:** For \(c=1\), \(2x_1^2+3x_2^2+x_3^2=1\) is a closed ellipsoid around the origin. Every nonzero vector has \(q_1(x)>0\); the only point with \(q_1(x)=0\) is the origin. The full graph is the higher-dimensional analogue of an upward bowl.
-- **PSD — elliptical cylinders:** For \(c=1\), \(2x_1^2+3x_2^2=1\) is a cylinder extending indefinitely along the \(x_3\) axis. Changing \(x_3\) does not change \(q_2\). In particular, \(q_2(0,0,t)=0\) even when \(t\neq0\): this is a **flat direction**, explaining why the form is PSD but not PD.
-- **Indefinite — hyperboloids/cone:** \(q_3(0,0,1)=-1\), but \(q_3(1,0,0)=2\). So the same form takes negative and positive values depending on direction. Its \(c=1\) level set is a one-sheet hyperboloid, its \(c=-1\) level set is a two-sheet hyperboloid, and \(c=0\) gives a cone. These are 3D traces of saddle-like behavior.
-
-**Mental model:** The positive coefficients penalize movement along their coordinate axes. A zero coefficient leaves a flat direction; a negative coefficient makes the value decrease along that direction. This axis-by-axis view is particularly simple for diagonal matrices; Section 3 generalizes it to symmetric matrices using eigenvectors and eigenvalues.
-
+<p align="center">
+  <img src="assets/quadratic-form-level-sets.svg" width="95%" alt="Level sets of positive definite, indefinite and positive semidefinite quadratic forms">
+</p>
 
 ---
 
