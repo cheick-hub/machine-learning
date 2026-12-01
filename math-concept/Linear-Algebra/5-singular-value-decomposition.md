@@ -123,38 +123,72 @@ x^\top A^\top Ax=\|Ax\|_2^2\geq0
 
 ---
 
-## 4. Example: Scaling a Unit Circle
+## 4. Example: Transforming an Arbitrary Vector
 
-Consider:
+SVD describes how a matrix transforms any vector, not just the singular vectors themselves.
 
-```math
-A=
-\begin{bmatrix}
-3&0\\
-0&2
-\end{bmatrix}
-```
-
-One SVD is:
+Consider a vector expressed in the orthonormal basis of right singular vectors:
 
 ```math
-U=I_2,
-\qquad
-\Sigma=
-\begin{bmatrix}3&0\\0&2\end{bmatrix},
-\qquad
-V=I_2
+x=2v_1+v_2
 ```
 
-It scales the horizontal direction by $3$ and the vertical direction by $2$.
+Let the singular values be $\sigma_1=1.5$ and $\sigma_2=0.6$.
 
 <p align="center">
-  <img src="assets/svd-circle-ellipse.svg" width="88%" alt="A diagonal matrix maps the unit circle to an ellipse with singular values 3 and 2 as semiaxis lengths">
+  <img src="assets/svd-arbitrary-vector.svg" width="95%" alt="Input vector x = 2v1 + v2 and output vector Ax = 3u1 + 0.6u2, with principal directions and dashed vector addition lines">
 </p>
 
-**Geometric interpretation:** The transformed unit circle becomes an ellipse whose semiaxis lengths are $\sigma_1=3$ and $\sigma_2=2$.
+The orange vector is an arbitrary linear combination of the two principal input directions. The dashed lines illustrate vector addition in both spaces.
 
-In the general case, $V$ determines the principal **input directions**, while $U$ determines the corresponding **output directions**.
+### Mathematical Explanation
+
+By linearity of $A$:
+
+```math
+\begin{aligned}
+Ax&=A(2v_1+v_2)\\
+&=2Av_1+Av_2
+\end{aligned}
+```
+
+By definition of SVD:
+
+```math
+Av_1=\sigma_1u_1,\qquad Av_2=\sigma_2u_2
+```
+
+Therefore:
+
+```math
+\boxed{Ax=2\sigma_1u_1+\sigma_2u_2=3u_1+0.6u_2}
+```
+
+### What Do the Three Matrices Actually Do?
+
+```math
+\underbrace{x}_{\text{Input space}}
+\xrightarrow{V^\top}
+\begin{pmatrix}2\\1\end{pmatrix}
+\xrightarrow{\Sigma}
+\begin{pmatrix}2\sigma_1\\\sigma_2\end{pmatrix}
+=
+\begin{pmatrix}3\\0.6\end{pmatrix}
+\xrightarrow{U}
+\underbrace{Ax}_{\text{Output space}}
+```
+
+- **$V^\top$:** extracts the coordinates of $x$ in the basis of right singular vectors.
+- **$\Sigma$:** multiplies each coordinate by its corresponding singular value.
+- **$U$:** reconstructs the transformed vector in the basis of left singular vectors.
+
+More generally, for any input vector $x=av_1+bv_2$:
+
+```math
+\boxed{Ax=a\sigma_1u_1+b\sigma_2u_2}
+```
+
+**Key insight:** SVD turns a potentially complex linear transformation into independent scaling of coordinates between two orthonormal bases. The right singular vectors determine the principal input directions, and the left singular vectors determine the corresponding output directions.
 
 ---
 
