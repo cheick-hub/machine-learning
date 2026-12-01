@@ -71,7 +71,7 @@ It comprises three steps:
   <img src="assets/svd-three-transformations.svg" width="95%" alt="SVD illustrated as input basis change, independent scaling, and output reorientation">
 </p>
 
-The transformation maps the **unit circle to an ellipse** in 2D (or a unit sphere to an ellipsoid, potentially degenerate, in higher dimensions). Its principal semiaxis lengths are given by the nonzero singular values.
+The diagram follows a **square** through the three transformations: $V^\top$ reorients it, $\Sigma$ scales it along coordinate axes, and $U$ reorients the result. The output is generally a parallelogram. For comparison, applying the same transformation to a **unit circle** produces an ellipse in 2D, with principal semiaxis lengths given by the singular values.
 
 **Illustration:** Large singular values indicate strong stretching; a zero singular value means an input direction is completely collapsed.
 
