@@ -254,6 +254,13 @@ Since $\Lambda$ is diagonal, computing $\Lambda^k$ only requires raising each ei
 
 **Important:** Not every square matrix is diagonalizable.
 
+**The distinction between diagonalization and the spectral theorem is:**
+
+- **Diagonalization asks:** "Can we find enough linearly independent eigenvectors to form a basis of the whole space?"
+- **The spectral theorem guarantees (for real symmetric matrices):** "Not only do enough eigenvectors exist, but they can be chosen to form an orthonormal basis of the whole space."
+
+In other words, **diagonalization is a possibility to verify, while the spectral theorem provides a guarantee under symmetry.**
+
 ---
 
 ## 6. Symmetric and Positive Semidefinite Matrices
