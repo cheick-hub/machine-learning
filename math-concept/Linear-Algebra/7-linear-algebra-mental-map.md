@@ -176,10 +176,10 @@ $$
 
 Nonzero singular values count the matrix's rank. The largest singular values capture the strongest stretching directions.
 
-Keeping the largest $k$ singular values produces a best rank-k approximation in Frobenius or spectral norm.
+Keeping the largest $k$ singular values produces a best rank-$k$ approximation in Frobenius or spectral norm.
 
 $$
-\operatorname{rank}(A)=\#\{i:\sigma_i>0\}
+\operatorname{rank}(A)=\left|\left\{i\mid \sigma_i>0\right\}\right|
 $$
 
 ### 18. Quadratic forms
@@ -222,17 +222,21 @@ For a symmetric positive definite $A$, the homogeneous quadratic has a unique mi
 Zero eigenvalues yield nonzero null-space directions that attain the same minimum.
 
 $$
-\arg\min_x x^\top Ax=\ker(A)\qquad(A\succeq0)
+\left\{x\mid x^\top Ax=0\right\}=\ker(A)\qquad(A\succeq0)
 $$
 
 ### 22. Gradient and Hessian
 
 The gradient describes first-order change; the Hessian describes second-order curvature.
 
-For a quadratic with symmetric $A$, its Hessian equals A. A PD Hessian makes this quadratic strongly convex.
+For a quadratic with symmetric $A$, its Hessian equals $A$.  A PD Hessian makes this quadratic strongly convex.
 
 $$
-f(x)=\tfrac12x^\top Ax+b^\top x+c,\quad\nabla f(x)=Ax+b,\quad\nabla^2f(x)=A
+\begin{aligned}
+f(x)&=\tfrac12 x^\top Ax+b^\top x+c\\
+\nabla f(x)&=Ax+b\\
+\nabla^2f(x)&=A
+\end{aligned}
 $$
 
 ### 23. General quadratic: existence and uniqueness
@@ -242,7 +246,7 @@ For a quadratic with PSD $A$, a minimizer exists exactly when the linear term is
 If one minimizer exists, adding any null-space vector produces another; otherwise the objective is unbounded below.
 
 $$
-Ax^*=-b,\qquad\operatorname*{arg\,min}_{x} f(x)=x^*+\ker(A)
+Ax^*=-b,\qquad \mathrm{Minimizers}(f)=x^*+\ker(A)
 $$
 
 ### 24. The final connection
