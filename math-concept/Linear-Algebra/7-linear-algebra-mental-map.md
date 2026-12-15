@@ -24,6 +24,11 @@
 
 **6. If a square matrix collapses a nonzero direction, it cannot be reversed.** Such a matrix is **singular**: it has no inverse and its **determinant** is zero. The determinant measures signed area or volume scaling, so zero means that the transformation has collapsed dimension.
 
+
+<p align="center">
+  <img src="assets/column_null_spaces.svg" width="88%" alt="Column and null spaces: surviving and lost directions">
+</p>
+
 ## From Transformations to Solutions
 
 **7. We can now ask whether a matrix can produce a specific target.** Solving $Ax=b$ means finding an input that transforms into $b$. An exact solution exists if and only if $b$ belongs to the column space. If the null space is nontrivial, an existing solution is not unique.
@@ -36,6 +41,11 @@ A^\top(b-A\hat x)=0
 
 These are the **normal equations** in geometric form.
 
+
+<p align="center">
+  <img src="assets/orthogonal_projection.svg" width="88%" alt="Orthogonal projection onto a matrix column space">
+</p>
+
 ## From Special Directions to Decompositions
 
 **9. Instead of studying every input direction, we look for special ones.** An **eigenvector** is a nonzero vector that a square matrix maps onto the same line. Its **eigenvalue** indicates the scaling or reversal:
@@ -46,11 +56,21 @@ Av=\lambda v
 
 **10. These special directions can simplify a transformation.** If the matrix has enough independent eigenvectors to form a basis, it is **diagonalizable**: in that basis, it acts as independent scaling. Every real **symmetric matrix** has an orthonormal eigenvector basis, by the spectral theorem.
 
+
+<p align="center">
+  <img src="assets/eigenvector_direction.svg" width="88%" alt="Eigenvector and its scaled image under a transformation">
+</p>
+
 **11. But matrices are not always square or diagonalizable.** **Singular Value Decomposition (SVD)** works for every real matrix. It describes a transformation as a change of input coordinates, scaling along perpendicular directions, and reorientation of the output:
 
 ```math
 A=U\Sigma V^\top
 ```
+
+
+<p align="center">
+  <img src="assets/svd-three-transformations.svg" width="88%" alt="SVD as coordinate change, independent scaling and output reorientation">
+</p>
 
 **12. Singular values bring us back to rank.** Each singular value measures stretching along a special direction; zero indicates a collapsed direction. The number of nonzero singular values equals the rank. Keeping only the largest gives an optimal **low-rank approximation** in the Frobenius or spectral norm.
 
@@ -75,9 +95,17 @@ S=\frac{A+A^\top}{2},
 - **All nonnegative, with at least one zero:** positive semidefinite (PSD) but not PD, with flat directions.
 - **Both positive and negative:** indefinite, with saddle-shaped geometry.
 
-> **C'est le signe des valeurs propres de la partie symétrique de la matrice qui détermine le caractère défini ou semi-défini de la forme quadratique.**
+
+<p align="center">
+  <img src="assets/quadratic-form-level-sets.svg" width="88%" alt="Contour plots of positive definite, indefinite and semidefinite quadratic forms">
+</p>
 
 **15. Curvature explains the minimizers of a homogeneous quadratic.** For $q(x)=x^\top Ax$ with symmetric $A$, **PD** means the function is strongly convex and has a **unique global minimum at zero**. **PSD but not PD** means it is convex but not strongly convex: every vector in the null space minimizes it, so there are infinitely many minimizers.
+
+
+<p align="center">
+  <img src="assets/eigenvalue-curvature.svg" width="88%" alt="Eigenvalues determine curvature along principal directions">
+</p>
 
 **16. To study more general quadratic functions, we introduce derivatives.** The **gradient** describes first-order change; the **Hessian** describes curvature. For a symmetric $A$:
 
