@@ -39,7 +39,7 @@ The span is the set of all vectors reachable through linear combinations.
 For example, every multiple of (1, 0) lies on the horizontal axis.
 
 $$
-\operatorname{span}\{(1,0)\}=\{(t,0):t\in\mathbb{R}\}
+\mathrm{span}\{(1,0)\}=\{(t,0)\;|\;t\in\mathbb{R}\}
 $$
 
 ### 4. Linear independence
@@ -59,7 +59,8 @@ A basis is a collection of independent vectors spanning a space. The number of b
 The two standard coordinate vectors form a basis for the plane.
 
 $$
-\mathcal{B}=\left\{\begin{bmatrix}1\\0\end{bmatrix},\begin{bmatrix}0\\1\end{bmatrix}\right\}
+e_1=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad e_2=\begin{pmatrix}0\\1\end{pmatrix}
 $$
 
 ### 6. Matrix
@@ -89,17 +90,17 @@ The column space contains all possible outputs of a matrix. Rank counts its inde
 Dependent columns do not increase the rank.
 
 $$
-\operatorname{rank}(A)=\dim(\operatorname{Col}(A))
+\mathrm{rank}(A)=\dim(\mathrm{Col}(A))
 $$
 
 ### 9. Null space and rank-nullity
 
 The null space contains inputs mapped to zero. Rank-nullity splits the input dimension into surviving and lost directions.
 
-Here, $n$ is the number of input coordinates.
+Here, $n$ is the number of input coordinates; nullity is the dimension of the null space.
 
 $$
-\operatorname{rank}(A)+\dim(\ker A)=n
+\mathrm{rank}(A)+\mathrm{nullity}(A)=n
 $$
 
 ### 10. Singular matrices and determinants
@@ -119,7 +120,9 @@ Solving a linear system means finding an input that produces the required output
 An exact solution exists precisely when the target belongs to the column space.
 
 $$
-Ax=b\text{ is solvable}\iff b\in\operatorname{Col}(A)
+\exists\,x:\ Ax=b
+\quad\Longleftrightarrow\quad
+b\in\mathrm{Col}(A)
 $$
 
 ### 12. Projection and least squares
@@ -176,10 +179,13 @@ $$
 
 Nonzero singular values count the matrix's rank. The largest singular values capture the strongest stretching directions.
 
-Keeping the largest $k$ singular values produces a best rank-$k$ approximation in Frobenius or spectral norm.
+If exactly $r$ singular values are nonzero, the matrix has rank $r$. Keeping the largest $k$ gives a best rank-$k$ approximation in Frobenius or spectral norm.
 
 $$
-\operatorname{rank}(A)=\left|\left\{i\mid \sigma_i>0\right\}\right|
+\mathrm{rank}(A)=r
+\quad\Longleftrightarrow\quad
+\sigma_1,\ldots,\sigma_r>0,\quad
+\sigma_{r+1}=\cdots=\sigma_p=0
 $$
 
 ### 18. Quadratic forms
@@ -206,13 +212,12 @@ $$
 
 For a symmetric matrix, strictly positive eigenvalues mean positive definite (PD); nonnegative eigenvalues mean positive semidefinite (PSD). Mixed positive and negative eigenvalues mean indefinite.
 
-For example, the first diagonal matrix below is PSD but not PD; the second is indefinite.
+For example, $A_1$ is PSD but not PD (its eigenvalues are $2$ and $0$); $A_2$ is indefinite (its eigenvalues are $2$ and $-1$).
 
 $$
-\begin{aligned}
-A_1&=\operatorname{diag}(2,0)\quad\text{(PSD, not PD)}\\
-A_2&=\operatorname{diag}(2,-1)\quad\text{(indefinite)}
-\end{aligned}
+A_1=\begin{pmatrix}2&0\\0&0\end{pmatrix}
+\qquad
+A_2=\begin{pmatrix}2&0\\0&-1\end{pmatrix}
 $$
 
 ### 21. Quadratic minimizers
@@ -222,7 +227,8 @@ For a symmetric positive definite $A$, the homogeneous quadratic has a unique mi
 Zero eigenvalues yield nonzero null-space directions that attain the same minimum.
 
 $$
-\left\{x\mid x^\top Ax=0\right\}=\ker(A)\qquad(A\succeq0)
+\{x:q(x)=0\}=\mathrm{Null}(A)
+\qquad\text{when }A\succeq 0
 $$
 
 ### 22. Gradient and Hessian
@@ -246,7 +252,9 @@ For a quadratic with PSD $A$, a minimizer exists exactly when the linear term is
 If one minimizer exists, adding any null-space vector produces another; otherwise the objective is unbounded below.
 
 $$
-Ax^*=-b,\qquad \mathrm{Minimizers}(f)=x^*+\ker(A)
+Ax^*=-b
+\qquad
+\{x:\ x\text{ minimizes }f\}=x^*+\mathrm{Null}(A)
 $$
 
 ### 24. The final connection
