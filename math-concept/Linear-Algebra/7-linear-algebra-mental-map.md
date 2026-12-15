@@ -2,292 +2,101 @@
 
 ## Key Takeaways
 
-- **Vectors and bases** describe directions and dimensions.
-- **Matrices, rank and null spaces** describe transformations and lost directions.
+- **Vectors** describe directions; **bases** describe spaces using independent directions.
+- **Matrices** transform vectors, while **rank and null spaces** tell us which directions survive or disappear.
+- **Linear systems and projections** explain how to find exact or closest possible outputs.
 - **Eigenvalues and SVD** reveal how matrices scale special directions.
-- **Quadratic forms and the symmetric part** determine definiteness through eigenvalue signs.
-- **Gradients and Hessians** connect these properties to convexity and minimizers.
+- **Quadratic forms, gradients and Hessians** connect those matrix properties to curvature, convexity and minimizers.
 
 ---
 
-## The Mental Map — From Vectors to Optimization
+## From Vectors to Transformations
 
-### 1. Scalar and vector
+**1. We start with a vector.** A vector is an ordered collection of numbers representing a point or direction. A scalar is simply one number.
 
-A scalar is one number; a vector is an ordered collection of numbers representing a point or direction.
+**2. We combine vectors to construct new ones.** A **linear combination** scales and adds vectors. The collection of all combinations is their **span**: the space of directions they can reach.
 
-For example, the vector below belongs to a two-dimensional space.
+**3. To describe a space efficiently, we remove redundancy.** Vectors are **linearly independent** when none can be constructed from the others. A **basis** is a set of independent vectors spanning the space, and the number of basis vectors is its **dimension**.
 
-```math
-x=
-\begin{bmatrix}
-2\\
--1
-\end{bmatrix}
-\in\mathbb{R}^{2}
-```
+**4. Once we have vectors, we can transform them with a matrix.** A matrix represents a **linear transformation**: multiplying $Ax$ produces a linear combination of the columns of $A$. A linear transformation preserves addition and scalar multiplication; adding a bias, $Ax+b$, makes it **affine**.
 
-### 2. Linear combination
+**5. A matrix may preserve some directions and collapse others.** The **column space** contains every possible output $Ax$, and its **rank** counts independent output directions. The **null space** contains input vectors sent to zero. Together, rank and nullity account for all input dimensions.
 
-A linear combination creates a vector by scaling and adding other vectors.
+**6. If a square matrix collapses a nonzero direction, it cannot be reversed.** Such a matrix is **singular**: it has no inverse and its **determinant** is zero. The determinant measures signed area or volume scaling, so zero means that the transformation has collapsed dimension.
 
-The coefficients control how much each direction contributes.
+## From Transformations to Solutions
 
-```math
-x=\alpha v_1+\beta v_2
-```
+**7. We can now ask whether a matrix can produce a specific target.** Solving $Ax=b$ means finding an input that transforms into $b$. An exact solution exists if and only if $b$ belongs to the column space. If the null space is nontrivial, an existing solution is not unique.
 
-### 3. Span
-
-The span is the set of all vectors reachable through linear combinations.
-
-For example, every multiple of (1, 0) lies on the horizontal axis.
-
-```math
-\mathrm{span}\{(1,0)\}=\{(t,0)\;|\;t\in\mathbb{R}\}
-```
-
-### 4. Linear independence
-
-Vectors are independent when none can be constructed from the others.
-
-The only linear combination equal to zero must have all coefficients equal to zero.
-
-```math
-\alpha_1v_1+\cdots+\alpha_kv_k=0\implies\alpha_1=\cdots=\alpha_k=0
-```
-
-### 5. Basis and dimension
-
-A basis is a collection of independent vectors spanning a space. The number of basis vectors is its dimension.
-
-The two standard coordinate vectors form a basis for the plane.
-
-```math
-e_1=
-\begin{bmatrix}
-1\\
-0
-\end{bmatrix},
-\qquad
-e_2=
-\begin{bmatrix}
-0\\
-1
-\end{bmatrix}
-```
-
-### 6. Matrix
-
-A matrix is a rectangular array of numbers representing a linear transformation.
-
-Matrix-vector multiplication produces a linear combination of the matrix's columns.
-
-```math
-Ax=x_1a_1+\cdots+x_na_n
-```
-
-### 7. Linear and affine transformations
-
-A linear transformation preserves addition and scalar multiplication. Adding a nonzero bias makes it affine.
-
-Linearity holds for every pair of vectors and scalars.
-
-```math
-A(\alpha x+\beta y)=\alpha Ax+\beta Ay
-```
-
-### 8. Column space and rank
-
-The column space contains all possible outputs of a matrix. Rank counts its independent output directions.
-
-Dependent columns do not increase the rank.
-
-```math
-\mathrm{rank}(A)=\dim(\mathrm{Col}(A))
-```
-
-### 9. Null space and rank-nullity
-
-The null space contains inputs mapped to zero. Rank-nullity splits the input dimension into surviving and lost directions.
-
-Here, $n$ is the number of input coordinates; nullity is the dimension of the null space.
-
-```math
-\mathrm{rank}(A)+\mathrm{nullity}(A)=n
-```
-
-### 10. Singular matrices and determinants
-
-A singular square matrix cannot be inverted because it collapses at least one independent direction.
-
-Its determinant, which measures signed area or volume scaling, is zero.
-
-```math
-\det(A)=0\iff A\text{ is singular}\iff\ker(A)\ne\{0\}
-```
-
-### 11. Linear systems
-
-Solving a linear system means finding an input that produces the required output.
-
-An exact solution exists precisely when the target belongs to the column space.
-
-```math
-\exists\,x:\ Ax=b
-\quad\Longleftrightarrow\quad
-b\in\mathrm{Col}(A)
-```
-
-### 12. Projection and least squares
-
-If a target lies outside the column space, least squares finds its closest representable output.
-
-At the optimum, the residual is orthogonal to every column.
+**8. If the target cannot be reached, we look for the closest one.** **Orthogonal projection** finds the nearest output inside the column space. This leads to **least squares**, where the optimal residual is perpendicular to that space:
 
 ```math
 A^\top(b-A\hat x)=0
 ```
 
-### 13. Eigenvectors and eigenvalues
+These are the **normal equations** in geometric form.
 
-An eigenvector is a nonzero direction that a square matrix preserves up to scaling or reversal.
+## From Special Directions to Decompositions
 
-The eigenvalue gives the scaling factor; a negative value reverses direction.
-
-```math
-Av=\lambda v,\qquad v\ne0
-```
-
-### 14. Diagonalization
-
-A matrix is diagonalizable if it has enough independent eigenvectors to form a basis.
-
-The transformation becomes independent scaling in that basis.
+**9. Instead of studying every input direction, we look for special ones.** An **eigenvector** is a nonzero vector that a square matrix maps onto the same line. Its **eigenvalue** indicates the scaling or reversal:
 
 ```math
-A=V\Lambda V^{-1}
+Av=\lambda v
 ```
 
-### 15. Symmetric matrices
+**10. These special directions can simplify a transformation.** If the matrix has enough independent eigenvectors to form a basis, it is **diagonalizable**: in that basis, it acts as independent scaling. Every real **symmetric matrix** has an orthonormal eigenvector basis, by the spectral theorem.
 
-Every real symmetric matrix has real eigenvalues and an orthonormal eigenvector basis.
-
-This is the spectral theorem; Q is orthogonal.
-
-```math
-A=Q\Lambda Q^\top,\qquad Q^\top Q=I
-```
-
-### 16. Singular Value Decomposition
-
-SVD works for every real matrix, even rectangular ones.
-
-It separates the transformation into a change of input basis, scaling, and output reorientation.
+**11. But matrices are not always square or diagonalizable.** **Singular Value Decomposition (SVD)** works for every real matrix. It describes a transformation as a change of input coordinates, scaling along perpendicular directions, and reorientation of the output:
 
 ```math
 A=U\Sigma V^\top
 ```
 
-### 17. Singular values and low-rank approximation
+**12. Singular values bring us back to rank.** Each singular value measures stretching along a special direction; zero indicates a collapsed direction. The number of nonzero singular values equals the rank. Keeping only the largest gives an optimal **low-rank approximation** in the Frobenius or spectral norm.
 
-Nonzero singular values count the matrix's rank. The largest singular values capture the strongest stretching directions.
+## From Matrices to Curvature
 
-If exactly $r$ singular values are nonzero, the matrix has rank $r$. Keeping the largest $k$ gives a best rank-$k$ approximation in Frobenius or spectral norm.
+**13. We can also use a matrix to define a scalar-valued function.** A **quadratic form** assigns a number to a vector:
 
 ```math
-\mathrm{rank}(A)=r
-\quad\Longleftrightarrow\quad
-\sigma_1,\ldots,\sigma_r>0,\quad
-\sigma_{r+1}=\cdots=\sigma_p=0
+q(x)=x^\top Ax
 ```
 
-### 18. Quadratic forms
-
-A quadratic form assigns a scalar to a vector. It depends only on the symmetric part of its matrix.
-
-The skew-symmetric part contributes nothing to the quadratic form.
+Only the **symmetric part** of $A$ matters:
 
 ```math
-q(x)=x^\top Ax=x^\top Sx,\qquad S=\frac{A+A^\top}{2}
+S=\frac{A+A^\top}{2},
+\qquad x^\top Ax=x^\top Sx
 ```
 
-### 19. Eigenvalue signs and definiteness
+**14. The eigenvalues now tell us about the *shape* of the function.** In an orthonormal eigenvector basis, the quadratic form is a sum of squared coordinates weighted by the eigenvalues of $S$. Their **signs** determine definiteness:
 
-The eigenvalues of the symmetric part determine whether a quadratic form is positive, negative, or indefinite.
+- **All positive:** positive definite (PD), with upward curvature in every direction.
+- **All nonnegative, with at least one zero:** positive semidefinite (PSD) but not PD, with flat directions.
+- **Both positive and negative:** indefinite, with saddle-shaped geometry.
 
-In an orthonormal eigenvector basis, the quadratic form becomes a sum of squared coordinates weighted by eigenvalues.
+> **C'est le signe des valeurs propres de la partie symétrique de la matrice qui détermine le caractère défini ou semi-défini de la forme quadratique.**
 
-```math
-x^\top Sx=\sum_{i=1}^{n}\lambda_i z_i^2,\qquad z=Q^\top x
-```
+**15. Curvature explains the minimizers of a homogeneous quadratic.** For $q(x)=x^\top Ax$ with symmetric $A$, **PD** means the function is strongly convex and has a **unique global minimum at zero**. **PSD but not PD** means it is convex but not strongly convex: every vector in the null space minimizes it, so there are infinitely many minimizers.
 
-### 20. Positive definite and semidefinite
-
-For a symmetric matrix, strictly positive eigenvalues mean positive definite (PD); nonnegative eigenvalues mean positive semidefinite (PSD). Mixed positive and negative eigenvalues mean indefinite.
-
-For example, $A_1$ is PSD but not PD (its eigenvalues are $2$ and $0$); $A_2$ is indefinite (its eigenvalues are $2$ and $-1$).
+**16. To study more general quadratic functions, we introduce derivatives.** The **gradient** describes first-order change; the **Hessian** describes curvature. For a symmetric $A$:
 
 ```math
-A_1=
-\begin{bmatrix}
-2&0\\
-0&0
-\end{bmatrix},
+f(x)=\tfrac12x^\top Ax+b^\top x+c,
 \qquad
-A_2=
-\begin{bmatrix}
-2&0\\
-0&-1
-\end{bmatrix}
+\nabla f(x)=Ax+b,
+\qquad
+\nabla^2f(x)=A
 ```
 
-### 21. Quadratic minimizers
+The eigenvalues of the Hessian therefore determine whether this quadratic is strongly convex, merely convex, or nonconvex.
 
-For a symmetric positive definite $A$, the homogeneous quadratic has a unique minimizer at zero. For PSD but not PD, it has infinitely many minimizers.
-
-Zero eigenvalues yield nonzero null-space directions that attain the same minimum.
-
-```math
-\{x:q(x)=0\}=\mathrm{Null}(A)
-\qquad\text{when }A\succeq 0
-```
-
-### 22. Gradient and Hessian
-
-The gradient describes first-order change; the Hessian describes second-order curvature.
-
-For a quadratic with symmetric $A$, its Hessian equals $A$.  A PD Hessian makes this quadratic strongly convex.
-
-```math
-\begin{aligned}
-f(x)&=\tfrac12 x^\top Ax+b^\top x+c\\
-\nabla f(x)&=Ax+b\\
-\nabla^2f(x)&=A
-\end{aligned}
-```
-
-### 23. General quadratic: existence and uniqueness
-
-For a quadratic with PSD $A$, a minimizer exists exactly when the linear term is compatible with the column space.
-
-If one minimizer exists, adding any null-space vector produces another; otherwise the objective is unbounded below.
-
-```math
-Ax^*=-b
-
-\text{All minimizers}=
-x^*+\ker(A)
-```
-
-### 24. The final connection
-
-Rank and null spaces describe directions that survive or disappear; eigenvalues and singular values describe scaling; Hessians use these directions to explain curvature and convexity.
-
-The key special case is that a zero singular value signals a lost direction, while a zero eigenvalue of a symmetric quadratic matrix signals a flat quadratic direction.
+**17. Finally, flat directions explain why minimizers may not be unique.** If $A$ is **PD**, the general quadratic has exactly one minimizer. If $A$ is **PSD but not PD**, a minimizer exists only when $b$ belongs to the column space of $A$. In that case, every minimizer has the form $x^*+z$ for $z$ in the null space; otherwise, the objective is unbounded below.
 
 ---
 
-## One Sentence to Remember
+## One Continuous Idea
 
-**Vectors describe directions → matrices transform them → rank measures surviving directions → eigenvalues and SVD reveal scaling → quadratic forms and Hessians reveal curvature → curvature determines convexity and minimizers.**
+**Vectors give us directions → independent vectors give us bases → matrices transform those directions → rank and null spaces reveal what is preserved or lost → projections solve approximation problems → eigenvalues and SVD reveal scaling → quadratic forms turn matrices into surfaces → Hessians and eigenvalue signs determine curvature, convexity and minimizers.**
+
+The whole progression is about understanding **which directions exist, what a matrix does to them, and what those effects imply when the matrix defines a function**.
