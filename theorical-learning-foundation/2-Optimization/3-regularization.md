@@ -268,13 +268,13 @@ For $\theta_j \neq 0$, the derivative is:
 ```math
 \frac{\partial}{\partial \theta_j} |\theta_j|
 =
-\operatorname{sign}(\theta_j)
+\mathrm{sign}(\theta_j)
 ```
 
 Thus, the penalty contributes:
 
 ```math
-\lambda\operatorname{sign}(\theta_j)
+\lambda\mathrm{sign}(\theta_j)
 ```
 
 The shrinkage force has constant magnitude and does not vanish near zero.
