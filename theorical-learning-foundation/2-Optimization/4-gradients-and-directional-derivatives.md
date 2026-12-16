@@ -97,7 +97,7 @@ For a function of two variables:
 J(\theta_1,\theta_2)
 ```
 
-we can imagine \(J\) as a surface above the parameter plane \((\theta_1,\theta_2)\).
+we can imagine $J$ as a surface above the parameter plane $(\theta_1,\theta_2)$.
 
 Curves of constant function value are called **level curves** or **contours**:
 
@@ -107,7 +107,7 @@ J(\theta_1,\theta_2)=c
 
 The gradient is perpendicular to the level curve passing through the current point.
 
-This is important because moving along a level curve does not change \(J\), while moving perpendicular to it produces the strongest local change.
+This is important because moving along a level curve does not change $J$, while moving perpendicular to it produces the strongest local change.
 
 Therefore:
 
@@ -131,13 +131,13 @@ points toward decreasing values.
 
 Partial derivatives describe movement along coordinate axes, but we may want to move in an arbitrary direction.
 
-Let \(u\) be a direction vector, usually normalized so that:
+Let $u$ be a direction vector, usually normalized so that:
 
 ```math
 \|u\|_2=1
 ```
 
-The **directional derivative** of \(J\) in direction \(u\) is:
+The **directional derivative** of $J$ in direction $u$ is:
 
 ```math
 D_uJ(\theta)
@@ -145,7 +145,7 @@ D_uJ(\theta)
 \nabla J(\theta)^\top u
 ```
 
-It measures the instantaneous rate of change of \(J\) if we move from \(\theta\) in direction \(u\).
+It measures the instantaneous rate of change of $J$ if we move from $\theta$ in direction $u$.
 
 Its sign has a direct interpretation:
 
@@ -153,7 +153,7 @@ Its sign has a direct interpretation:
 D_uJ(\theta)>0
 ```
 
-means the function increases in direction \(u\),
+means the function increases in direction $u$,
 
 ```math
 D_uJ(\theta)<0
@@ -179,9 +179,9 @@ Using the geometric definition of the dot product:
 \|\nabla J(\theta)\|_2\|u\|_2\cos\phi
 ```
 
-where \(\phi\) is the angle between the gradient and the chosen direction.
+where $\phi$ is the angle between the gradient and the chosen direction.
 
-For a unit vector \(u\):
+For a unit vector $u$:
 
 ```math
 \|u\|_2=1
@@ -195,7 +195,7 @@ D_uJ(\theta)
 \|\nabla J(\theta)\|_2\cos\phi
 ```
 
-At a fixed point \(\theta\), the gradient magnitude is fixed. The directional derivative therefore depends on the alignment between \(u\) and the gradient.
+At a fixed point $\theta$, the gradient magnitude is fixed. The directional derivative therefore depends on the alignment between $u$ and the gradient.
 
 ---
 
@@ -232,7 +232,7 @@ If:
 J=f(z_1,z_2,\dots,z_m)
 ```
 
-and each \(z_i\) depends on \(\theta\), then:
+and each $z_i$ depends on $\theta$, then:
 
 ```math
 \frac{\partial J}{\partial \theta}
@@ -287,7 +287,7 @@ J_f(x)
 
 Each row describes how one output component changes with respect to all input components.
 
-If the output is scalar, \(m=1\), the Jacobian reduces to the gradient up to row/column convention.
+If the output is scalar, $m=1$, the Jacobian reduces to the gradient up to row/column convention.
 
 The Jacobian appears naturally in the multivariable chain rule. If:
 
@@ -333,7 +333,7 @@ H_J(\theta)
 
 While the gradient describes **slope**, the Hessian describes **curvature**.
 
-Near a point \(\theta\):
+Near a point $\theta$:
 
 - positive curvature means the surface bends upward;
 - negative curvature means it bends downward;
@@ -359,7 +359,7 @@ Second-order optimization methods, such as Newton's method, explicitly use curva
 
 ## 7. Why the Gradient Points in the Direction of Steepest Increase
 
-For a unit direction \(u\):
+For a unit direction $u$:
 
 ```math
 D_uJ(\theta)
@@ -367,7 +367,7 @@ D_uJ(\theta)
 \|\nabla J(\theta)\|_2\cos\phi
 ```
 
-For any angle \(\phi\):
+For any angle $\phi$:
 
 ```math
 -1\leq\cos\phi\leq1
@@ -385,9 +385,9 @@ which occurs when:
 \phi=0
 ```
 
-meaning that \(u\) points in exactly the same direction as the gradient.
+meaning that $u$ points in exactly the same direction as the gradient.
 
-Because \(u\) is required to have unit length, the unit vector aligned with the gradient is:
+Because $u$ is required to have unit length, the unit vector aligned with the gradient is:
 
 ```math
 u
@@ -515,7 +515,7 @@ Gradient Descent uses the negative gradient to update the parameters:
 \eta\nabla J(\theta_t)
 ```
 
-where \(\eta>0\) is the learning rate.
+where $\eta>0$ is the learning rate.
 
 The gradient determines the local descent direction, while the learning rate determines how far the algorithm moves in that direction.
 
@@ -541,7 +541,7 @@ The chain rule and Jacobians explain how gradients propagate through composed ve
 
 ## 10. Worked Example — Directional Derivative and Steepest Direction
 
-Suppose at the current parameter point \(\theta\), the gradient of the loss is:
+Suppose at the current parameter point $\theta$, the gradient of the loss is:
 
 ```math
 \nabla J(\theta)=
@@ -613,7 +613,7 @@ Geometrically:
 Directional derivative = 3
 ```
 
-The angle \(\phi\) satisfies:
+The angle $\phi$ satisfies:
 
 ```math
 \cos\phi
@@ -675,7 +675,7 @@ Its length is:
 =1
 ```
 
-Now \(u\) and the gradient point in exactly the same direction:
+Now $u$ and the gradient point in exactly the same direction:
 
 ```text
               ∇J = (3,4)
@@ -732,13 +732,13 @@ D_uJ
 
 ### 10.3 Compare Several Directions
 
-| Unit direction \(u\) | Relation to gradient | \(D_uJ\) |
+| Unit direction $u$ | Relation to gradient | $D_uJ$ |
 |---|---|---:|
-| \((1,0)\) | Somewhat aligned | \(3\) |
-| \((0,1)\) | Somewhat aligned | \(4\) |
-| \((0.6,0.8)\) | Exactly aligned | **\(5\)** |
-| \((-0.8,0.6)\) | Perpendicular | \(0\) |
-| \((-0.6,-0.8)\) | Exactly opposite | **\(-5\)** |
+| $(1,0)$ | Somewhat aligned | $3$ |
+| $(0,1)$ | Somewhat aligned | $4$ |
+| $(0.6,0.8)$ | Exactly aligned | **$5$** |
+| $(-0.8,0.6)$ | Perpendicular | $0$ |
+| $(-0.6,-0.8)$ | Exactly opposite | **$-5$** |
 
 For every unit direction:
 
