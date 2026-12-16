@@ -14,7 +14,7 @@
 
 ## 1. Empirical Risk and Full-Batch Gradient Descent
 
-For a training dataset with (n) examples, empirical risk is:
+For a training dataset with $n$ examples, empirical risk is:
 
 ```math
 \hat R_n(\theta)
@@ -26,8 +26,8 @@ For a training dataset with (n) examples, empirical risk is:
 
 where:
 
-- (	heta) is the model parameter vector;
-- (ell_i(	heta)) is the loss on example (i).
+- $\theta$ is the model parameter vector;
+- (ell_i$\theta$) is the loss on example $i$.
 
 The gradient of the empirical risk is:
 
@@ -68,7 +68,7 @@ If the dataset is large, evaluating:
 \nabla \ell_i(\theta)
 ```
 
-requires processing all (n) examples before every update.
+requires processing all $n$ examples before every update.
 
 For large datasets or expensive models, this can make each iteration costly.
 
@@ -88,7 +88,7 @@ Instead, we can use a cheaper estimate of the full gradient and update the param
 
 ## 3. Stochastic Gradient Descent
 
-In Stochastic Gradient Descent, choose one training example (i_t) at iteration (t).
+In Stochastic Gradient Descent, choose one training example $i_t$ at iteration $t$.
 
 Define the stochastic gradient:
 
@@ -123,7 +123,7 @@ Unlike full-batch Gradient Descent, this update does not use the exact empirical
 
 It uses only one example.
 
-Therefore (g_t) can point somewhat differently from:
+Therefore $g_t$ can point somewhat differently from:
 
 ```math
 \nabla \hat R_n(\theta_t).
@@ -137,7 +137,7 @@ The update is cheaper, but noisier.
 
 ## 4. Why the Stochastic Gradient Is Unbiased
 
-Suppose (i_t) is sampled uniformly from:
+Suppose $i_t$ is sampled uniformly from:
 
 ```math
 \{1,2,\dots,n\}.
@@ -207,7 +207,7 @@ An estimator is **unbiased** when its expected value equals the quantity it is t
 \mathbb{E}[\hat q]=q.
 ```
 
-Therefore, (g_t) is an unbiased estimator of the full gradient.
+Therefore, $g_t$ is an unbiased estimator of the full gradient.
 
 This does **not** mean:
 
@@ -241,18 +241,18 @@ The full gradient is:
 4.
 ```
 
-If SGD selects one example uniformly, the stochastic gradient may be (2), (4), or (6).
+If SGD selects one example uniformly, the stochastic gradient may be $2$, $4$, or $6$.
 
 Its expectation is:
 
 ```math
 \mathbb{E}[g]
 =
-\frac13(2)
+\frac13$2$
 +
-\frac13(4)
+\frac13$4$
 +
-\frac13(6)
+\frac13$6$
 =
 4.
 ```
@@ -332,7 +332,7 @@ However, an individual stochastic gradient can still differ from the full gradie
 >0.
 ```
 
-Here, `\|\varepsilon_t\|_2^2` is the squared distance between the stochastic gradient and the full gradient. A positive expected value means the stochastic gradients still fluctuate around the full gradient even though their average is correct.
+Here, $\|\varepsilon_t\|_2^2$ is the squared distance between the stochastic gradient and the full gradient. A positive expected value means the stochastic gradients still fluctuate around the full gradient even though their average is correct.
 
 So the key distinction is:
 
@@ -371,7 +371,7 @@ B_t
 \{1,\dots,n\}
 ```
 
-be a mini-batch containing (b) examples.
+be a mini-batch containing $b$ examples.
 
 The mini-batch gradient is:
 
@@ -426,4 +426,4 @@ we recover full-batch Gradient Descent.
 
 ## 7. Practical Essentials
 
-Batch size controls the trade-off between computation and noise: smaller batches are cheaper but produce noisier gradients, while larger batches are more stable but cost more per update. An **iteration** is one parameter update, an **epoch** is one complete pass through the dataset, and training data is usually shuffled before each epoch to avoid systematic ordering effects. Full-batch GD uses all (n) examples, SGD uses one example, and mini-batch SGD uses (b) examples; mini-batches are the practical default because they combine reasonably stable gradient estimates with efficient vectorized computation on modern hardware.
+Batch size controls the trade-off between computation and noise: smaller batches are cheaper but produce noisier gradients, while larger batches are more stable but cost more per update. An **iteration** is one parameter update, an **epoch** is one complete pass through the dataset, and training data is usually shuffled before each epoch to avoid systematic ordering effects. Full-batch GD uses all $n$ examples, SGD uses one example, and mini-batch SGD uses $b$ examples; mini-batches are the practical default because they combine reasonably stable gradient estimates with efficient vectorized computation on modern hardware.
