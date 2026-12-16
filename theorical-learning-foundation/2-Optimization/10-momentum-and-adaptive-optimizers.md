@@ -136,7 +136,7 @@ It then evaluates the gradient there and corrects the update earlier.
 
 ### Quick numerical example
 
-Let \(J(\theta)=(\theta-6)^2\), with \(\theta_t=5\), previous velocity \(v_{t-1}=2\), \(\beta=0.9\), and \(\eta=0.1\).
+Let $J(\theta)=(\theta-6)^2$, with $\theta_t=5$, previous velocity $v_{t-1}=2$, $\beta=0.9$, and $\eta=0.1$.
 
 The momentum would first look ahead to:
 
@@ -144,7 +144,7 @@ The momentum would first look ahead to:
 \theta_{\text{look}} = 5 - 0.1(0.9)(2) = 4.82.
 ```
 
-The look-ahead point is below the optimum at \(6\). At that point:
+The look-ahead point is below the optimum at $6$. At that point:
 
 ```math
 \nabla J(4.82)=2(4.82-6)=-2.36.
@@ -156,7 +156,7 @@ Nesterov incorporates this gradient into the velocity:
 v_t = 0.9(2)-2.36=-0.56.
 ```
 
-The parameter update is \(\theta_{t+1}=5-0.1(-0.56)=5.056\): **look ahead → measure the gradient → correct the update**.
+The parameter update is $\theta_{t+1}=5-0.1(-0.56)=5.056$: **look ahead → measure the gradient → correct the update**.
 
 ---
 
@@ -380,9 +380,9 @@ z_t
 
 Recent values receive more weight, while older values decay exponentially.
 
-A larger \(\beta\) creates longer memory.
+A larger $\beta$ creates longer memory.
 
-A smaller \(\beta\) reacts more quickly to recent changes.
+A smaller $\beta$ reacts more quickly to recent changes.
 
 This mechanism lets optimizers smooth noisy gradient information without storing the entire optimization history.
 
