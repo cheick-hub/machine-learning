@@ -257,7 +257,7 @@ For contrast, consider
 J(\theta)=\theta^4-3\theta^2+1.
 ```
 
-Take \(\theta_1=-1\), \(\theta_2=1\), and \(\lambda=\frac12\). Then the interpolated input is \(0\), and
+Take $\theta_1=-1$, $\theta_2=1$, and $\lambda=\frac12$. Then the interpolated input is $0$, and
 
 ```math
 J(0)=1,
