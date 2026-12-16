@@ -87,6 +87,14 @@ f(x)=\tfrac12x^\top Ax+b^\top x+c,
 \nabla^2f(x)=A
 ```
 
+For the quadratic form $q(x)=x^\top Ax$ with symmetric $A$, the Hessian is $H=2A$. Since $Av_i=\lambda_i v_i$, we have:
+
+```math
+Hv_i=2Av_i=2\lambda_i v_i
+```
+
+The Hessian has the same eigenvectors as $A$, but twice its eigenvalues. These eigenvalues measure curvature along the corresponding unit eigenvectors. The factor $\tfrac12$ in $f(x)$ cancels this factor of 2.
+
 The eigenvalues of the Hessian therefore determine whether this quadratic is strongly convex, merely convex, or nonconvex.
 
 **17. Finally, flat directions explain why minimizers may not be unique.** If $A$ is **PD**, the general quadratic has exactly one minimizer. If $A$ is **PSD but not PD**, a minimizer exists only when $b$ belongs to the column space of $A$. In that case, every minimizer has the form $x^*+z$ for $z$ in the null space; otherwise, the objective is unbounded below.
