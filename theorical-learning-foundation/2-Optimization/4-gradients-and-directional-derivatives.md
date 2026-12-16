@@ -22,27 +22,27 @@ J(\theta_1,\theta_2,\dots,\theta_d)
 
 A **partial derivative** measures how the function changes with respect to one variable while all other variables are kept fixed.
 
-For parameter \(\theta_j\):
+For parameter $\theta_j$:
 
 ```math
 \frac{\partial J}{\partial \theta_j}
 ```
 
-This quantity is the local slope of \(J\) along the \(\theta_j\) coordinate axis.
+This quantity is the local slope of $J$ along the $\theta_j$ coordinate axis.
 
-If \(J\) is a loss function, then:
+If $J$ is a loss function, then:
 
 ```math
 \frac{\partial J}{\partial \theta_j}>0
 ```
 
-means that increasing \(\theta_j\) locally increases the loss, while:
+means that increasing $\theta_j$ locally increases the loss, while:
 
 ```math
 \frac{\partial J}{\partial \theta_j}<0
 ```
 
-means that increasing \(\theta_j\) locally decreases it.
+means that increasing $\theta_j$ locally decreases it.
 
 **Illustration:** A partial derivative tells us how sensitive the loss is to one parameter while the others remain unchanged.
 
