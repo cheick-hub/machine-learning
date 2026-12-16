@@ -15,7 +15,7 @@
 \eta \nabla J(\theta_t)
 ```
 
-- The learning rate \(\eta\) controls the step size.
+- The learning rate $\eta$ controls the step size.
 - A descent direction does not guarantee that an arbitrarily large step decreases the objective.
 - The **second-order Taylor approximation** adds curvature information through the Hessian.
 - Gradient Descent uses only first-order information, while second-order methods also use curvature.
@@ -62,7 +62,7 @@ Taylor approximation provides such a local model.
 
 ## 2. First-Order Taylor Approximation
 
-For a differentiable multivariable function, the first-order Taylor approximation around \(\theta\) is:
+For a differentiable multivariable function, the first-order Taylor approximation around $\theta$ is:
 
 ```math
 J(\theta+\Delta\theta)
@@ -84,7 +84,7 @@ which is the current function value, and
 \nabla J(\theta)^\top \Delta\theta
 ```
 
-which estimates how the function changes under the small displacement \(\Delta\theta\).
+which estimates how the function changes under the small displacement $\Delta\theta$.
 
 Therefore:
 
@@ -118,8 +118,8 @@ Suppose the displacement is written as:
 
 where:
 
-- \(u\) is a unit direction;
-- \(\alpha\) is a small step size.
+- $u$ is a unit direction;
+- $\alpha$ is a small step size.
 
 Then:
 
@@ -157,7 +157,7 @@ If:
 D_uJ(\theta)<0,
 ```
 
-then sufficiently small movement along \(u\) decreases the objective locally.
+then sufficiently small movement along $u$ decreases the objective locally.
 
 **Illustration:** The directional derivative is the slope term inside the first-order Taylor approximation.
 
@@ -187,8 +187,8 @@ We therefore choose:
 
 where:
 
-- \(-\nabla J(\theta)\) determines the **descent direction**;
-- \(\eta>0\) determines the **step size**.
+- $-\nabla J(\theta)$ determines the **descent direction**;
+- $\eta>0$ determines the **step size**.
 
 Substitute this into the first-order Taylor approximation:
 
@@ -279,9 +279,9 @@ Gradient Descent repeatedly updates the parameters according to:
 
 where:
 
-- \(\theta_t\) is the current parameter vector;
-- \(\nabla J(\theta_t)\) is the gradient at the current point;
-- \(\eta\) is the learning rate.
+- $\theta_t$ is the current parameter vector;
+- $\nabla J(\theta_t)$ is the gradient at the current point;
+- $\eta$ is the learning rate.
 
 The procedure is:
 
@@ -322,7 +322,7 @@ A descent direction guarantees a local decrease only for a sufficiently small st
 
 ### 6.1 Small Learning Rate
 
-If \(\eta\) is very small:
+If $\eta$ is very small:
 
 ```math
 \theta_{t+1}
@@ -334,7 +334,7 @@ The updates are stable, but optimization may progress slowly.
 
 ### 6.2 Large Learning Rate
 
-If \(\eta\) is too large, the algorithm can move far outside the region where the first-order approximation is accurate.
+If $\eta$ is too large, the algorithm can move far outside the region where the first-order approximation is accurate.
 
 The optimizer may:
 
@@ -359,7 +359,7 @@ J(\theta)
 \nabla J(\theta)^\top\Delta\theta
 ```
 
-becomes less accurate as \(\|\Delta\theta\|\) increases.
+becomes less accurate as $\|\Delta\theta\|$ increases.
 
 The reason is that the actual function may curve.
 
