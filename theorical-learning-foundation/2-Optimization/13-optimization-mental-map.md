@@ -129,11 +129,11 @@ Smoothness is not necessary for optimization to work, but it provides a theoreti
 
 **15. Convexity and smoothness together explain how fast gradient descent converges.** For deterministic gradient descent with $\eta=1/L$, an existing minimizer and a convex $L$-smooth objective, the objective gap decreases at a rate of $O(1/t)$. If the objective is also $\mu$-strongly convex, the gap decreases geometrically:
 
-$$
+```math
 J(\theta_t)-J(\theta^*)
 \leq \left(1-\frac{\mu}{L}\right)^t
 \bigl(J(\theta_0)-J(\theta^*)\bigr)
-$$
+```
 
 The **condition number** $\kappa=L/\mu$ describes the imbalance in curvature. Large condition numbers can cause slow progress and zigzagging in narrow valleys.
 
