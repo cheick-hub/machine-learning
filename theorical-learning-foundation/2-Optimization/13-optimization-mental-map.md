@@ -152,14 +152,15 @@ A convex objective is minimized at $x^*$ if and only if $0\in\partial J(x^*)$. S
 **17. When only part of the objective is non-smooth, we can exploit its structure.** For a composite objective $J=f+g$, with $f$ smooth and $g$ convex and potentially non-differentiable, **proximal gradient descent** combines a gradient step on $f$ with the proximal operator of $g$:
 
 ```math
-v_t=\theta_t-\eta\nabla f(\theta_t),
-\qquad
-\theta_{t+1}=\operatorname{prox}_{\eta g}(v_t)
+v_t = \theta_t - \eta \nabla f(\theta_t)
 ```
 
 ```math
-\operatorname{prox}_{\eta g}(v)
-=\arg\min_w\left(g(w)+\frac{1}{2\eta}\|w-v\|_2^2\right)
+\theta_{t+1} = \mathrm{prox}_{\eta g}(v_t)
+```
+
+```math
+\mathrm{prox}_{\eta g}(v) = \underset{w}{\mathrm{argmin}}\left( g(w) + \frac{1}{2\eta} \lVert w-v \rVert_2^2 \right)
 ```
 
 For L1 regularization, the proximal operator becomes **soft-thresholding**, shrinking coordinates towards zero and setting sufficiently small ones exactly to zero.
