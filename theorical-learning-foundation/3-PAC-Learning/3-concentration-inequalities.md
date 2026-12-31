@@ -114,30 +114,25 @@ Chebyshev's inequality is therefore a direct consequence of Markov's inequality.
 For i.i.d. observations with variance $\sigma^2$, independence implies:
 
 ```math
-\begin{aligned}
-\operatorname{Var}(\bar X_n)
-&= \operatorname{Var}\left(\frac{1}{n}\sum_{i=1}^{n}X_i\right) \\
-&= \frac{1}{n^2}\sum_{i=1}^{n}\operatorname{Var}(X_i) \\
-&= \frac{\sigma^2}{n}
-\end{aligned}
+\mathrm{Var}(\bar{X}_n)=\frac{1}{n^2}\sum_{i=1}^{n}\mathrm{Var}(X_i)=\frac{\sigma^2}{n}
 ```
 
-Since $\mathbb E[\bar X_n]=\mu$, applying Chebyshev's inequality gives:
+Since $\mathbb{E}[\bar{X}_n]=\mu$, applying Chebyshev's inequality gives:
 
 ```math
-\boxed{
-\mathbb P(|\bar X_n-\mu|\geq\epsilon)
-\leq\frac{\sigma^2}{n\epsilon^2}
-}
+\boxed{\mathbb{P}(\lvert\bar{X}_n-\mu\rvert\geq\epsilon)\leq\frac{\sigma^2}{n\epsilon^2}}
 ```
 
 To guarantee a failure probability of at most $\delta\in(0,1)$, it is sufficient to impose:
 
 ```math
-\begin{aligned}
-\frac{\sigma^2}{n\epsilon^2} &\leq \delta \\
-n &\geq \frac{\sigma^2}{\delta\epsilon^2}
-\end{aligned}
+\frac{\sigma^2}{n\epsilon^2}\leq\delta
+```
+
+Rearranging gives:
+
+```math
+\boxed{n\geq\frac{\sigma^2}{\delta\epsilon^2}}
 ```
 
 This is a first **sample complexity bound**: it quantifies the number of observations sufficient to achieve the desired accuracy and confidence.
