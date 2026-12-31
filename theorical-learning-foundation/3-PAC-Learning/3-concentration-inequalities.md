@@ -114,9 +114,12 @@ Chebyshev's inequality is therefore a direct consequence of Markov's inequality.
 For i.i.d. observations with variance $\sigma^2$, independence implies:
 
 ```math
+\begin{aligned}
 \operatorname{Var}(\bar X_n)
-=\frac{1}{n^2}\sum_{i=1}^{n}\operatorname{Var}(X_i)
-=\frac{\sigma^2}{n}
+&= \operatorname{Var}\left(\frac{1}{n}\sum_{i=1}^{n}X_i\right) \\
+&= \frac{1}{n^2}\sum_{i=1}^{n}\operatorname{Var}(X_i) \\
+&= \frac{\sigma^2}{n}
+\end{aligned}
 ```
 
 Since $\mathbb E[\bar X_n]=\mu$, applying Chebyshev's inequality gives:
@@ -131,9 +134,10 @@ Since $\mathbb E[\bar X_n]=\mu$, applying Chebyshev's inequality gives:
 To guarantee a failure probability of at most $\delta\in(0,1)$, it is sufficient to impose:
 
 ```math
-\frac{\sigma^2}{n\epsilon^2}\leq\delta
-\quad\Longrightarrow\quad
-\boxed{n\geq\frac{\sigma^2}{\delta\epsilon^2}}
+\begin{aligned}
+\frac{\sigma^2}{n\epsilon^2} &\leq \delta \\
+n &\geq \frac{\sigma^2}{\delta\epsilon^2}
+\end{aligned}
 ```
 
 This is a first **sample complexity bound**: it quantifies the number of observations sufficient to achieve the desired accuracy and confidence.
@@ -270,6 +274,21 @@ Applying Hoeffding's inequality directly gives:
 ```
 
 This provides a finite-sample bound on the absolute generalization gap of a fixed hypothesis. It also applies to any fixed hypothesis with a loss bounded in $[0,1]$.
+
+### 5.4 Visual Comparison of Bounds
+
+For independent observations in $[0,1]$, the variance is at most $1/4$. Fixing $\epsilon=0.1$, the deviation-probability bounds become:
+
+```math
+\begin{aligned}
+\text{Chebyshev:}\quad &\min\left(1,\frac{25}{n}\right) \\
+\text{Hoeffding:}\quad &\min\left(1,2e^{-0.02n}\right)
+\end{aligned}
+```
+
+![Chebyshev and Hoeffding deviation probability bounds as the sample size increases](images/concentration-bounds-comparison.svg)
+
+*Both curves are upper bounds, not actual deviation probabilities. Hoeffding decreases exponentially in $n$, whereas Chebyshev decreases as $1/n$. Neither bound is uniformly tighter for every sample size.*
 
 ## 6. Deriving Sample Complexity Using Hoeffding
 
