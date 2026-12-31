@@ -237,36 +237,6 @@ The agnostic setting accommodates noisy labels, imperfect model assumptions and 
 
 We will formalize both settings when introducing the PAC guarantees.
 
-## 7. The Fundamental Learning Challenge
-
-Ideally, we would minimize the true risk:
-
-```math
-\boxed{
-\inf_{h\in\mathcal H}R(h)
-}
-```
-
-But because true risk is unknown, we usually minimize the empirical risk. When an empirical minimizer exists, this is expressed as:
-
-```math
-\boxed{
-h_S\in\arg\min_{h\in\mathcal H}\hat R_S(h)
-}
-```
-
-```mermaid
-flowchart TD
-    D["Unknown distribution"] -->|Random sampling| S["Training dataset"]
-    S -->|Learning algorithm| E["Empirical risk minimization"]
-    E --> H["Learned hypothesis"]
-    H --> Q["Does low empirical risk imply low true risk?"]
-```
-
-This final question is at the heart of learning theory.
-
-Optimization taught us **how to minimize empirical risk**. Learning theory will teach us **under which conditions minimizing empirical risk actually constitutes learning**.
-
 ---
 
 **Next topic:** Empirical Risk Minimization and Learnability.
