@@ -36,18 +36,9 @@ where:
 
 ERM is a **learning principle**, not an optimization algorithm. Gradient descent and other optimization methods can be used to find an exact or approximate empirical minimizer.
 
-## 2. Why ERM Can Fail
+Minimizing empirical risk does not necessarily minimize true risk, since a hypothesis can fit the training data well without generalizing to unseen data.
 
-Minimizing empirical risk does not necessarily minimize true risk.
-
-| Hypothesis | Empirical risk | True risk |
-|---|---:|---:|
-| $h_1$ | 5% | 7% |
-| $h_2$ | 0% | 35% |
-
-ERM selects $h_2$ even though $h_1$ generalizes better. The problem is not necessarily the optimization algorithm: the empirical objective may not accurately represent the population objective.
-
-## 3. Generalization Gap
+## 2. Generalization Gap
 
 The **generalization gap** measures the difference between true and empirical risk:
 
@@ -55,13 +46,11 @@ The **generalization gap** measures the difference between true and empirical ri
 \boxed{G_S(h)=R(h)-\hat R_S(h)}
 ```
 
-In the previous example, $G_S(h_1)=2\%$ and $G_S(h_2)=35\%$ (percentage points).
-
 A large positive gap indicates that the hypothesis performs better on the training data than on the underlying distribution. However, a small gap alone is insufficient: the empirical risk must also be low.
 
-## 4. Pointwise vs. Uniform Convergence
+## 3. Pointwise vs. Uniform Convergence
 
-### 4.1 Pointwise Convergence
+### 3.1 Pointwise Convergence
 
 For a fixed hypothesis $h$, the strong Law of Large Numbers gives, assuming an integrable loss and i.i.d. observations:
 
@@ -71,7 +60,7 @@ For a fixed hypothesis $h$, the strong Law of Large Numbers gives, assuming an i
 
 However, ERM selects a hypothesis depending on the training sample. Convergence for each fixed hypothesis separately does not automatically guarantee convergence for the selected hypothesis.
 
-### 4.2 Uniform Convergence
+### 3.2 Uniform Convergence
 
 We instead want to control the discrepancy simultaneously for every hypothesis in $\mathcal H$:
 
@@ -94,7 +83,7 @@ The supremum represents the worst-case discrepancy across the hypothesis class. 
 
 With probability at least $1-\delta$, the empirical risk of every hypothesis is within $\epsilon$ of its true risk, including the hypothesis selected by ERM on that same sample.
 
-## 5. Why Uniform Convergence Guarantees the Success of ERM
+## 4. Why Uniform Convergence Guarantees the Success of ERM
 
 We want to **bound the true risk $R(\hat h_S)$ of the learned hypothesis** to show that it exceeds the optimal true risk $R(h^*)$ by at most $2\epsilon$.
 
@@ -156,7 +145,7 @@ If the uniform convergence event holds with probability at least $1-\delta$, so 
 
 **Intuition:** one $\epsilon$ accounts for the discrepancy at the learned hypothesis, and the other accounts for the discrepancy at the optimal hypothesis. To guarantee an excess risk of at most $\epsilon$, it is sufficient to establish uniform convergence with tolerance $\epsilon/2$.
 
-## 6. Hypothesis Class Complexity
+## 5. Hypothesis Class Complexity
 
 Uniform convergence generally becomes harder to guarantee as the hypothesis class becomes more expressive.
 
@@ -166,7 +155,7 @@ Uniform convergence generally becomes harder to guarantee as the hypothesis clas
 
 This motivates mathematical measures of complexity such as **VC dimension** and **Rademacher complexity**, rather than relying solely on the number of model parameters.
 
-## 7. Learnability
+## 6. Learnability
 
 A hypothesis class is **PAC learnable** if there exists a learning algorithm and a finite sample size sufficient to achieve any prescribed accuracy $\epsilon\in(0,1)$ and failure probability $\delta\in(0,1)$, uniformly over admissible data distributions.
 
